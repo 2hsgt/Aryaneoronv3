@@ -4,6 +4,7 @@ import { CanvasEditor } from "@/components/CanvasEditor";
 import BlockPalette from "@/components/BlockPalette";
 import { RightPanel } from "@/components/RightPanel";
 import { WelcomeModal } from "@/components/WelcomeModal";
+import { QDeveloperAssistant } from "@/components/QDeveloperAssistant";
 import type { Node, Edge } from "@xyflow/react";
 import { useFlowStore } from "@/lib/flow-store";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -43,6 +44,11 @@ function App() {
     setEdges(data.edges);
   };
 
+  const handleArchitectureGenerated = (architecture: { nodes: Node[]; edges: Edge[] }) => {
+    setNodes(architecture.nodes);
+    setEdges(architecture.edges);
+  };
+
   const paletteContent = <BlockPalette />;
 
   const canvasContent = <CanvasEditor />;
@@ -65,6 +71,8 @@ function App() {
         open={showWelcomeModal} 
         onOpenChange={handleWelcomeModalClose} 
       />
+      
+      <QDeveloperAssistant onArchitectureGenerated={handleArchitectureGenerated} />
     </ThemeProvider>
   );
 }
